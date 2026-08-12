@@ -1,4 +1,4 @@
-1. 在PowerShell7中确认Helm版本，先对供应商Chart执行helm lint。
+1. 对vendor-chart执行helm lint，确认供应商基线能够被Helm读取。
 
 2. 用对应环境的values执行helm template，保留一份策略补入前的对象作为比较基线。
 

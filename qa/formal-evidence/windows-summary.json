@@ -1,0 +1,124 @@
+{
+  "result": "PASS",
+  "commit_sha": "1839b7a328368db687caada961f83047667e9a02",
+  "workflow_run_id": "31587198778",
+  "runner_image": "win25-vs2026",
+  "main_software": {
+    "name": "Helm",
+    "version": "v3.18.4",
+    "executed": true
+  },
+  "clean_directory_count": 2,
+  "process_runs_per_directory": 2,
+  "clean_runs": [
+    {
+      "root_id": "clean-a",
+      "process_index": 1,
+      "return_code": 0,
+      "output_started_empty": true,
+      "primary_software_executed": true,
+      "input_unchanged": true,
+      "reference_full_match": true,
+      "generated_paths": [
+        "README.txt",
+        "chart/vendor-relay/Chart.yaml",
+        "chart/vendor-relay/templates/configmap.yaml",
+        "chart/vendor-relay/templates/deployments.yaml",
+        "chart/vendor-relay/templates/services.yaml",
+        "chart/vendor-relay/values.yaml",
+        "post-renderer/policy-injector.cmd",
+        "post-renderer/policy_injector.py",
+        "renders/production.yaml",
+        "renders/staging.yaml",
+        "results/conflict_result.json",
+        "results/environment_summary.csv",
+        "results/policy_changes.csv",
+        "results/protected_fields.csv"
+      ]
+    },
+    {
+      "root_id": "clean-a",
+      "process_index": 2,
+      "return_code": 0,
+      "output_started_empty": true,
+      "primary_software_executed": true,
+      "input_unchanged": true,
+      "reference_full_match": true,
+      "generated_paths": [
+        "README.txt",
+        "chart/vendor-relay/Chart.yaml",
+        "chart/vendor-relay/templates/configmap.yaml",
+        "chart/vendor-relay/templates/deployments.yaml",
+        "chart/vendor-relay/templates/services.yaml",
+        "chart/vendor-relay/values.yaml",
+        "post-renderer/policy-injector.cmd",
+        "post-renderer/policy_injector.py",
+        "renders/production.yaml",
+        "renders/staging.yaml",
+        "results/conflict_result.json",
+        "results/environment_summary.csv",
+        "results/policy_changes.csv",
+        "results/protected_fields.csv"
+      ]
+    },
+    {
+      "root_id": "clean-b",
+      "process_index": 1,
+      "return_code": 0,
+      "output_started_empty": true,
+      "primary_software_executed": true,
+      "input_unchanged": true,
+      "reference_full_match": true,
+      "generated_paths": [
+        "README.txt",
+        "chart/vendor-relay/Chart.yaml",
+        "chart/vendor-relay/templates/configmap.yaml",
+        "chart/vendor-relay/templates/deployments.yaml",
+        "chart/vendor-relay/templates/services.yaml",
+        "chart/vendor-relay/values.yaml",
+        "post-renderer/policy-injector.cmd",
+        "post-renderer/policy_injector.py",
+        "renders/production.yaml",
+        "renders/staging.yaml",
+        "results/conflict_result.json",
+        "results/environment_summary.csv",
+        "results/policy_changes.csv",
+        "results/protected_fields.csv"
+      ]
+    },
+    {
+      "root_id": "clean-b",
+      "process_index": 2,
+      "return_code": 0,
+      "output_started_empty": true,
+      "primary_software_executed": true,
+      "input_unchanged": true,
+      "reference_full_match": true,
+      "generated_paths": [
+        "README.txt",
+        "chart/vendor-relay/Chart.yaml",
+        "chart/vendor-relay/templates/configmap.yaml",
+        "chart/vendor-relay/templates/deployments.yaml",
+        "chart/vendor-relay/templates/services.yaml",
+        "chart/vendor-relay/values.yaml",
+        "post-renderer/policy-injector.cmd",
+        "post-renderer/policy_injector.py",
+        "renders/production.yaml",
+        "renders/staging.yaml",
+        "results/conflict_result.json",
+        "results/environment_summary.csv",
+        "results/policy_changes.csv",
+        "results/protected_fields.csv"
+      ]
+    }
+  ],
+  "positive_mutation": "PASS",
+  "negative_case": "PASS",
+  "reference_full_comparison": "PASS",
+  "formal_network": {
+    "helm_outbound_blocked": true,
+    "external_services_used": false
+  },
+  "linux_executables": [],
+  "linux_executables_executed": false
+}

@@ -1,0 +1,10 @@
+return_code=1
+Traceback (most recent call last):
+  File "D:\a\ale-q2405-windows-repro-candidate\ale-q2405-windows-repro-candidate\implementation\build_delivery.py", line 253, in <module>
+    main()
+  File "D:\a\ale-q2405-windows-repro-candidate\ale-q2405-windows-repro-candidate\implementation\build_delivery.py", line 184, in main
+    contract = validate_inputs(input_root)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\a\ale-q2405-windows-repro-candidate\ale-q2405-windows-repro-candidate\implementation\build_delivery.py", line 69, in validate_inputs
+    raise ValueError("\u7b56\u7565\u73af\u5883\u5b9a\u4e49\u4e0d\u5b8c\u6574")
+ValueError: \u7b56\u7565\u73af\u5883\u5b9a\u4e49\u4e0d\u5b8c\u6574

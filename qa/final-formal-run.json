@@ -1,0 +1,15 @@
+{
+  "repository": "https://github.com/CLK123654/ale-q2405-windows-repro",
+  "commit_sha": "1839b7a328368db687caada961f83047667e9a02",
+  "workflow_run_id": "31587198778",
+  "job_id": "94083655630",
+  "result": "PASS",
+  "runner": "windows-2025",
+  "host": "Microsoft Windows Server 2025 Datacenter",
+  "helm": "v3.18.4",
+  "clean_directories": 2,
+  "process_runs_per_directory": 2,
+  "positive_mutation": "PASS",
+  "negative_case": "PASS",
+  "reference_full_comparison": "PASS"
+}

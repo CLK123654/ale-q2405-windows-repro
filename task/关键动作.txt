@@ -1,9 +1,9 @@
-1. 先读供应商Chart、两个环境取值和策略合同，分清供应商字段与平台需要补入的字段。
+阅读供应商Chart、两个环境取值和策略合同，分清供应商字段与平台需要补入的字段。
 
-2. 编写Helm PostRenderer，从标准输入接收多文档YAML，按照当前环境处理Deployment，并把完整清单写回标准输出。
+编写Helm PostRenderer，从标准输入接收多文档YAML，按照当前环境处理Deployment，并把完整清单写回标准输出。
 
-3. 为目标Deployment补入版本标记、变更单、服务级别、可用区分散、Pod seccomp与各容器安全设置。
+补入版本标记、变更单、服务级别、可用区分散、Pod seccomp与全部容器安全设置。
 
-4. 比较处理前后的对象，确认Service、ConfigMap、selector和容器启动配置保持原样，Service选择器仍与Pod标签对应。
+比较处理前后的对象，确认Service、ConfigMap、selector和容器启动配置保持原样，Service选择器仍与Pod标签对应。
 
-5. 分别生成staging与production候选清单；遇到受管字段异值时停止输出并记录冲突，随后整理发布人需要的变更与保护结果。
+生成staging与production候选清单；受管字段出现异值时停止输出并记录冲突，整理发布人需要的变更与保护结果。

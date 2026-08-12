@@ -34,7 +34,7 @@ async function finish(book, label, output) {
 
 const answer = Workbook.create();
 addSheet(answer, '交付物答案清单', [
-  ['交付物名称', '固定路径或命名规则', '用途', '判定方式'],
+  ['交付物名称', '固定路径/命名规则', '用途', '判定方式'],
   ['供应商Chart', 'output/chart/vendor-relay', '保留供应商基线并供Helm渲染', '运行Helm lint并核对Chart内容'],
   ['PostRenderer入口', 'output/post-renderer/policy-injector.cmd', '供Windows版Helm调用策略程序', '由helm template通过post-renderer实际调用'],
   ['策略程序', 'output/post-renderer/policy_injector.py', '从标准输入处理Helm多文档YAML', '回放两个环境与冲突环境'],

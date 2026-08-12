@@ -1,5 +1,7 @@
-支持的操作系统为Windows11。
+支持的操作系统为Windows11。主软件为Helm3.18.4，使用Windows原生helm.exe执行lint、template与PostRenderer。Helm按Apache2.0许可使用。
 
-主软件为Helm3.18.4，使用Windows原生helm.exe执行lint、template与PostRenderer。PostRenderer运行时使用Python3.12和PyYAML6.0.2，命令入口为Windows批处理文件。
+辅助工具包括PowerShell7、Python3.12、PyYAML6.0.2、UTF-8文本编辑器和CSV查看器。PostRenderer入口为Windows批处理文件。
 
-操作终端使用PowerShell7，文件编码统一为UTF-8。整个工作只处理本地Chart和交接文件，不需要Kubernetes集群、kubeconfig或外部服务。
+准备环境时允许联网安装上述固定版本，正式处理本地Chart时无需联网，也不连接Kubernetes集群或外部服务。操作者需要对工作目录拥有读取输入和新建输出的权限，不需要管理员权限、kubeconfig或集群凭据。
+
+本题特有风险是受管注解已经由供应商Chart写入不同值。此时继续覆盖会把旧变更单伪装成当前审批，因此PostRenderer要在生成候选清单前停止并保留冲突原因。

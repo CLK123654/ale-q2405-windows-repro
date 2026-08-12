@@ -1,0 +1,9 @@
+{
+  "caption": "Microsoft Windows Server 2025 Datacenter",
+  "version": "10.0.26100",
+  "build": "26100",
+  "runner_image": "win25-vs2026",
+  "python_version": "Python 3.12.10",
+  "commit_sha": "1839b7a328368db687caada961f83047667e9a02",
+  "workflow_run_id": "31587198778"
+}

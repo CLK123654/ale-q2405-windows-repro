@@ -1,0 +1,8 @@
+{
+  "input_field": "profiles.staging.change_ticket",
+  "before": "CHG-823",
+  "after": "CHG-824",
+  "staging_changed": true,
+  "production_unchanged": true,
+  "behavior_changed": true
+}
