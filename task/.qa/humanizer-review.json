@@ -1,0 +1,28 @@
+{
+  "result": "PASS",
+  "method": "逐字段人工复读并对照humanizer-zh模式清单",
+  "reviewed_fields": [
+    "任务名称",
+    "任务概要",
+    "Prompt",
+    "关键动作",
+    "评分表",
+    "环境依赖",
+    "软件步骤",
+    "输入材料说明",
+    "Reference说明",
+    "关键标准答案",
+    "任务规格"
+  ],
+  "manual_findings": {
+    "title": "标题采用供应商Chart上线策略补齐，属于发布岗位日常称呼，未使用交接、审计、矩阵或双名词模板后缀",
+    "opening": "从内容转发服务沿用供应商Chart的现实约束进入任务，没有使用输入包提供或附件包含式开场",
+    "prompt": "四段分别交代发布背景、材料关系、核心处理和版本负责人用途，段落长短与句式不做机械对称",
+    "task_boundary": "题面没有固定文件数、报告行数、不变量数、双净目录、Reference比对或Windows复现措辞",
+    "business_logic": "PostRenderer用于不分叉供应商Chart时补入平台策略，受管字段异值阻塞由发布人处理，责任边界能够在实际发布流程成立",
+    "cross_batch": "与当前批次标题复核，未采用交接后缀、退场加Chart拆分骨架、审查矩阵或发布窗口冲突同构标题",
+    "style": "没有宣传式结论、抽象拔高、三段式排比、否定式口号、模糊引用、伪引用或无来源资源数字"
+  },
+  "online_ai_field_used_as_conclusion": false,
+  "reviewed_on": "2026-08-12"
+}

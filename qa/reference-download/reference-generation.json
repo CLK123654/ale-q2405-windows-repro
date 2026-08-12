@@ -1,0 +1,22 @@
+{
+  "result": "PASS",
+  "mode": "reference",
+  "commit_sha": "916cde3c96fb97717894aa8ccbde0119d61fcc34",
+  "workflow_run_id": "31587054042",
+  "reference_members": [
+    "output/README.txt",
+    "output/chart/vendor-relay/Chart.yaml",
+    "output/chart/vendor-relay/templates/configmap.yaml",
+    "output/chart/vendor-relay/templates/deployments.yaml",
+    "output/chart/vendor-relay/templates/services.yaml",
+    "output/chart/vendor-relay/values.yaml",
+    "output/post-renderer/policy-injector.cmd",
+    "output/post-renderer/policy_injector.py",
+    "output/renders/production.yaml",
+    "output/renders/staging.yaml",
+    "output/results/conflict_result.json",
+    "output/results/environment_summary.csv",
+    "output/results/policy_changes.csv",
+    "output/results/protected_fields.csv"
+  ]
+}
