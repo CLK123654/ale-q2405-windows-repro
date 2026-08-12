@@ -1,0 +1,10 @@
+environment: local
+replicaCount:
+  api: 1
+  worker: 1
+image:
+  repository: registry.example/vendor/relay
+  tag: 4.7.2
+routing:
+  upstream: https://relay-local.example.internal
+existingChangeTicket: ""

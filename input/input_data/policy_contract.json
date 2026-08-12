@@ -1,0 +1,40 @@
+{
+  "revision": "policy-v4",
+  "managed_annotations": {
+    "policy_revision": "platform.example/policy-revision",
+    "change_ticket": "platform.example/change-ticket"
+  },
+  "managed_labels": {
+    "service_tier": "platform.example/service-tier"
+  },
+  "profiles": {
+    "staging": {
+      "change_ticket": "CHG-823",
+      "service_tier": "general",
+      "max_skew": 2,
+      "when_unsatisfiable": "ScheduleAnyway"
+    },
+    "production": {
+      "change_ticket": "CHG-829",
+      "service_tier": "critical",
+      "max_skew": 1,
+      "when_unsatisfiable": "DoNotSchedule"
+    }
+  },
+  "topology_key": "topology.kubernetes.io/zone",
+  "seccomp_profile": "RuntimeDefault",
+  "container_security": {
+    "read_only_root_filesystem": true,
+    "allow_privilege_escalation": false,
+    "drop_capabilities": ["ALL"]
+  },
+  "protected_deployment_fields": [
+    "spec.selector",
+    "spec.template.spec.containers.name",
+    "spec.template.spec.containers.image",
+    "spec.template.spec.containers.args",
+    "spec.template.spec.containers.env",
+    "spec.template.spec.containers.ports"
+  ],
+  "protected_kinds": ["Service", "ConfigMap"]
+}

@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-routing
+  labels:
+    app.kubernetes.io/part-of: vendor-relay
+data:
+  upstream: {{ .Values.routing.upstream | quote }}
+  environment: {{ .Values.environment | quote }}

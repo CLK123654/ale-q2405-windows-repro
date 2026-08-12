@@ -1,0 +1,10 @@
+environment: production
+replicaCount:
+  api: 4
+  worker: 3
+image:
+  repository: registry.example/vendor/relay
+  tag: 4.7.2
+routing:
+  upstream: https://relay.example.internal
+existingChangeTicket: ""

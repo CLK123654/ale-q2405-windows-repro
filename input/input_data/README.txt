@@ -1,0 +1,3 @@
+这批材料来自内容转发服务的上线准备。vendor-chart是供应商基线，environment_values保存环境取值，policy_contract.json是平台团队确认的策略合同。
+
+供应商Chart继续由原团队升级。平台侧通过Helm PostRenderer补充安全和调度策略，不在模板中长期维护本地分支。production-conflict.yaml保留了一次变更单冲突，用于确认发布人能收到明确的阻塞原因。

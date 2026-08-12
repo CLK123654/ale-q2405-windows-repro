@@ -1,0 +1,10 @@
+environment: staging
+replicaCount:
+  api: 2
+  worker: 1
+image:
+  repository: registry.example/vendor/relay
+  tag: 4.7.2
+routing:
+  upstream: https://relay-staging.example.internal
+existingChangeTicket: ""

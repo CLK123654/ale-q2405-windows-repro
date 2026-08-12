@@ -1,0 +1,41 @@
+总分100分。每项都以交付文件或实际Helm结果为准。
+
+1. 交付材料完整，10分，Gate项，L1任务指令遵循层、L3输入数据导入与完整性层
+标准：交付内容包含可使用的供应商Chart、PostRenderer、staging与production候选清单、变更记录和冲突记录，输入合同与两个环境取值都参与处理。
+证据：output目录、Helm命令记录、environment_summary.csv。
+容差与失败边界：路径组织允许调整；缺少任一核心材料、候选清单不可解析或有环境未处理，本项为0分并判Gate失败。
+
+2. Helm PostRenderer真实执行，15分，Gate项，L2软件与工具操作层、L8运行验证与可执行行为层
+标准：Helm3.18.4完成lint和template，PostRenderer从标准输入接收多文档YAML，成功时只在标准输出给出完整YAML。
+证据：Chart lint结果、实际命令退出码、staging.yaml与production.yaml。
+容差与失败边界：脚本语言和内部文件拆分可变；手写最终清单、绕开post-renderer或成功输出夹带日志，本项为0分并判Gate失败。
+
+3. 环境策略补入，20分，高权重项，L6领域计算与专业规则层、L7产物结构层
+标准：每个Deployment的revision、change ticket、service tier、topologySpreadConstraints、Pod seccomp和全部容器securityContext与policy_contract.json中对应环境一致。
+证据：policy_changes.csv和两份候选清单中的字段路径。
+容差与失败边界：YAML键序无要求，合同字段值要求精确匹配；任一目标Deployment漏项、串用环境或只处理部分容器，本项为0分。
+
+4. 供应商字段保持，18分，Gate项，L5多源关联与字段一致性层、L9跨产物一致性与可追溯层
+标准：处理前后对象复合身份不变；Service与ConfigMap结构不变；Deployment selector以及各容器的name、image、args、env、ports保持原值。
+证据：protected_fields.csv、供应商Chart渲染结果和候选清单的结构化差分。
+容差与失败边界：文档顺序和空白可变；对象增删改名、受保护字段变化或按容器位置误配，本项为0分并判Gate失败。
+
+5. Service与Pod关系，10分，高权重项，L5多源关联与字段一致性层
+标准：每个Service selector精确等于同名Deployment的spec.selector.matchLabels，并能匹配Pod模板标签。
+证据：两份候选清单和protected_fields.csv中的service_selector_match。
+容差与失败边界：对象顺序可变，标签键值无容差；缺少同名对象或选择器不闭合，本项为0分。
+
+6. 受管字段冲突关闭，12分，高权重项，L8运行验证与可执行行为层、L10抗投机与反作弊层
+标准：production-conflict.yaml中的既有变更单与合同异值时，Helm返回非0，标准输出为空，错误信息能够定位platform.example/change-ticket，既有值没有被覆盖。
+证据：conflict_result.json与实际冲突进程的退出码、stdout和stderr。
+容差与失败边界：错误文字可以变化，但需指向受管字段碰撞；返回0、输出部分YAML或静默覆盖，本项为0分。
+
+7. 两个环境边界清楚，10分，普通项，L6领域计算与专业规则层、L9跨产物一致性与可追溯层
+标准：staging使用CHG-823、general、maxSkew2和ScheduleAnyway；production使用CHG-829、critical、maxSkew1和DoNotSchedule，其余受管规则共用合同定义。
+证据：policy_contract.json、environment_summary.csv、policy_changes.csv和两份候选清单。
+容差与失败边界：字段值无容差；环境取值混用、记录与YAML不一致或报告脱离合同计算，本项为0分。
+
+8. 发布说明可接续，5分，辅助项，L1任务指令遵循层
+标准：README说明各目录用途、版本负责人如何定位环境变更，以及冲突材料代表的处理状态。
+证据：output/README.txt与results目录。
+容差与失败边界：措辞和排版可变；材料用途不明、把冲突版本写成可发布状态或说明与实际产物矛盾，本项为0分。

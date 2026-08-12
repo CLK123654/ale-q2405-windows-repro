@@ -1,0 +1,11 @@
+1. 在PowerShell7中确认Helm版本，先对供应商Chart执行helm lint。
+
+2. 用对应环境的values执行helm template，保留一份策略补入前的对象作为比较基线。
+
+3. 让helm template通过post-renderer入口调用策略程序，由环境名称选择policy_contract.json中的配置。
+
+4. 检查渲染后的Deployment策略、Service选择器关系和受保护字段，再分别保存staging与production候选清单。
+
+5. 使用production-conflict.yaml检查既有变更单冲突，确认Helm返回失败且没有形成部分候选清单。
+
+6. 汇总策略变化、受保护字段与冲突原因，把供应商Chart、PostRenderer和候选清单整理成发布材料。

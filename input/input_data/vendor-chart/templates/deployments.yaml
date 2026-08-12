@@ -1,0 +1,45 @@
+{{- range $component := list "api" "worker" }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $.Release.Name }}-{{ $component }}
+  labels:
+    app.kubernetes.io/name: vendor-relay-{{ $component }}
+    app.kubernetes.io/part-of: vendor-relay
+  {{- if $.Values.existingChangeTicket }}
+  annotations:
+    platform.example/change-ticket: {{ $.Values.existingChangeTicket | quote }}
+  {{- end }}
+spec:
+  replicas: {{ index $.Values.replicaCount $component }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: vendor-relay-{{ $component }}
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: vendor-relay-{{ $component }}
+        app.kubernetes.io/part-of: vendor-relay
+    spec:
+      containers:
+        - name: relay
+          image: {{ $.Values.image.repository }}:{{ $.Values.image.tag }}
+          args:
+            - --component={{ $component }}
+            - --environment={{ $.Values.environment }}
+          env:
+            - name: ROUTING_CONFIG
+              value: /etc/relay/upstream
+          ports:
+            - name: http
+              containerPort: 8080
+          volumeMounts:
+            - name: routing
+              mountPath: /etc/relay
+              readOnly: true
+      volumes:
+        - name: routing
+          configMap:
+            name: {{ $.Release.Name }}-routing
+{{- end }}

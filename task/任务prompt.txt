@@ -1,0 +1,7 @@
+内容转发服务准备沿用供应商维护的vendor-relay Chart，平台团队不打算长期维护私有分支。现有模板缺少Pod安全设置和跨可用区分散策略，两个环境又分别对应自己的变更单和服务级别。
+
+vendor-chart目录是本次供应商基线，environment_values保存环境取值，policy_contract.json记录已确认的平台策略。请保留Chart模板，用Helm PostRenderer在template阶段补齐策略。
+
+PostRenderer读取Helm传入的多文档YAML，按环境处理Deployment。selector、Service关联以及容器镜像、启动参数、环境变量和端口继续沿用。目标字段已有不同值时，停止这次渲染并把冲突原因留给发布人。
+
+版本负责人会接收Chart、PostRenderer、环境候选清单和变更记录，据此核对两个环境的策略差异。他还要确认Service仍能找到对应Pod，供应商定义的容器配置没有随平台策略变化。

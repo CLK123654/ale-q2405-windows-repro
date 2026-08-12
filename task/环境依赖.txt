@@ -1,0 +1,5 @@
+支持的操作系统为Windows11。
+
+主软件为Helm3.18.4，使用Windows原生helm.exe执行lint、template与PostRenderer。PostRenderer运行时使用Python3.12和PyYAML6.0.2，命令入口为Windows批处理文件。
+
+操作终端使用PowerShell7，文件编码统一为UTF-8。整个工作只处理本地Chart和交接文件，不需要Kubernetes集群、kubeconfig或外部服务。

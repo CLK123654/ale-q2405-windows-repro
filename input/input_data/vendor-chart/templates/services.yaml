@@ -1,0 +1,16 @@
+{{- range $component := list "api" "worker" }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $.Release.Name }}-{{ $component }}
+  labels:
+    app.kubernetes.io/part-of: vendor-relay
+spec:
+  selector:
+    app.kubernetes.io/name: vendor-relay-{{ $component }}
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+{{- end }}
